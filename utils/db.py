@@ -22,6 +22,16 @@ def init_db():
             nome TEXT,
             data_upload TEXT
         )
-    """)    
+    """)
+
+    # Usuários
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS usuarios (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            usuario TEXT UNIQUE NOT NULL,
+            senha TEXT NOT NULL 
+        )
+    """)
+                   
     conn.commit()
     conn.close()
